@@ -1,0 +1,12 @@
+.magnetic {
+  display: inline-flex;
+  max-width: 100%;
+  transition: transform var(--duration-standard) var(--ease-emphasized);
+  will-change: transform;
+}
+
+@media (max-width: 560px) {
+  .magnetic {
+    display: flex;
+  }
+}

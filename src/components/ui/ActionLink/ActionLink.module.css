@@ -1,0 +1,75 @@
+.actionLink {
+  min-height: var(--control-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  padding-inline: var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 760;
+  letter-spacing: var(--tracking-wide);
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.default {
+  min-height: var(--control-height);
+}
+
+.compact {
+  min-height: 2.35rem;
+  padding-inline: var(--space-4);
+  font-size: 0.68rem;
+}
+
+.primary {
+  color: var(--color-text-inverse);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.primary:hover {
+  color: var(--color-text-inverse);
+  background: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 50%, transparent),
+    0 0 22px color-mix(in srgb, var(--color-accent) 28%, transparent);
+}
+
+.secondary {
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-text) 3%, transparent);
+  border-color: var(--color-border-strong);
+}
+
+.secondary:hover {
+  color: var(--color-text);
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 35%, transparent),
+    0 0 20px color-mix(in srgb, var(--color-applied-ai) 20%, transparent);
+}
+
+.ghost {
+  color: var(--color-accent);
+  background: transparent;
+  border-color: transparent;
+}
+
+.ghost:hover {
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-text) 5.5%, transparent);
+}

@@ -1,0 +1,87 @@
+.container,
+.containerWide,
+.containerNarrow {
+  width: min(100% - (var(--page-gutter) * 2), var(--content-default));
+  margin-inline: auto;
+}
+
+.containerWide {
+  width: min(100% - (var(--page-gutter) * 2), var(--content-wide));
+}
+
+.containerNarrow {
+  width: min(100% - (var(--page-gutter) * 2), var(--content-narrow));
+}
+
+.sectionSpacing {
+  padding-block: var(--section-space);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.eyebrow {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.textGradientDecorative {
+  color: var(--color-accent);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .textGradientDecorative {
+    color: transparent;
+    background: var(--gradient-spectrum);
+    background-clip: text;
+    -webkit-background-clip: text;
+  }
+}
+
+.surface,
+.surfaceRaised {
+  border: 1px solid var(--color-border);
+  background:
+    var(--gradient-surface),
+    color-mix(in srgb, var(--color-surface) 76%, transparent);
+  box-shadow: var(--shadow-soft);
+}
+
+.surfaceRaised {
+  border-color: var(--color-border-strong);
+  background:
+    var(--gradient-surface),
+    color-mix(in srgb, var(--color-surface-raised) 82%, transparent);
+  box-shadow: var(--shadow-raised);
+}
+
+@supports (backdrop-filter: blur(16px)) {
+  .surface,
+  .surfaceRaised {
+    backdrop-filter: blur(16px);
+  }
+}
+
+.divider {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-border-strong),
+    transparent
+  );
+}

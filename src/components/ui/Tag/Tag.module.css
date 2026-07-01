@@ -1,0 +1,39 @@
+.tag {
+  --tag-color: var(--color-text-subtle);
+
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding-inline: var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--tag-color) 30%, transparent);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--tag-color) 9%, transparent);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  line-height: 1.2;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.neutral {
+  --tag-color: var(--color-text-subtle);
+}
+
+.fullStack {
+  --tag-color: var(--color-full-stack);
+}
+
+.appliedAi {
+  --tag-color: var(--color-applied-ai);
+}
+
+.interaction {
+  --tag-color: var(--color-interaction);
+}
+
+.research {
+  --tag-color: var(--color-research);
+}

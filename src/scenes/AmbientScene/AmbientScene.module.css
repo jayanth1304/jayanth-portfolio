@@ -1,0 +1,155 @@
+.sceneShell {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-base);
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.34;
+  mix-blend-mode: screen;
+}
+
+.sceneShell canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.fallbackScene {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-base);
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.3;
+  mix-blend-mode: screen;
+  background:
+    linear-gradient(
+      115deg,
+      transparent 0 18%,
+      color-mix(in srgb, var(--color-accent) 5%, transparent) 18% 19%,
+      transparent 19% 44%,
+      color-mix(in srgb, var(--color-applied-ai) 5%, transparent) 44% 45%,
+      transparent 45% 100%
+    ),
+    radial-gradient(circle at 18% 24%, color-mix(in srgb, var(--color-accent) 11%, transparent), transparent 16rem),
+    radial-gradient(circle at 82% 30%, color-mix(in srgb, var(--color-applied-ai) 10%, transparent), transparent 18rem),
+    radial-gradient(circle at 74% 78%, color-mix(in srgb, var(--color-research) 8%, transparent), transparent 16rem);
+}
+
+.fallbackNode,
+.fallbackPipeline,
+.fallbackBranchOne,
+.fallbackBranchTwo {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.fallbackNode {
+  width: clamp(3rem, 5.8vw, 5.5rem);
+  height: clamp(2rem, 3.8vw, 3.8rem);
+  border: 1px solid color-mix(in srgb, var(--node-color) 74%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--node-color) 7%, transparent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--node-color) 18%, transparent);
+}
+
+.fallbackNode::before {
+  content: "";
+  position: absolute;
+  inset: 22%;
+  border: 1px solid color-mix(in srgb, var(--node-color) 35%, transparent);
+  border-radius: calc(var(--radius-md) * 0.7);
+}
+
+.fallbackDatabase {
+  --node-color: var(--color-full-stack);
+  top: 28%;
+  left: 12%;
+  border-radius: 50% / 24%;
+}
+
+.fallbackInterface {
+  --node-color: var(--color-applied-ai);
+  top: 19%;
+  left: 35%;
+}
+
+.fallbackRag {
+  --node-color: var(--color-interaction);
+  top: 43%;
+  left: 58%;
+}
+
+.fallbackResearch {
+  --node-color: var(--color-research);
+  top: 66%;
+  left: 74%;
+}
+
+.fallbackBlockchain {
+  --node-color: var(--color-warning);
+  top: 70%;
+  left: 22%;
+  width: clamp(2.5rem, 5vw, 4.5rem);
+  aspect-ratio: 1;
+  height: auto;
+  clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0 50%);
+}
+
+.fallbackPipeline,
+.fallbackBranchOne,
+.fallbackBranchTwo {
+  top: 42%;
+  left: 16%;
+  width: 72%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-accent) 22%, transparent),
+    color-mix(in srgb, var(--color-applied-ai) 20%, transparent),
+    color-mix(in srgb, var(--color-research) 18%, transparent),
+    transparent
+  );
+}
+
+.fallbackBranchOne {
+  top: 52%;
+  left: 30%;
+  width: 42%;
+  transform: rotate(24deg);
+}
+
+.fallbackBranchTwo {
+  top: 58%;
+  left: 36%;
+  width: 34%;
+  transform: rotate(-31deg);
+}
+
+@media (max-width: 920px) {
+  .sceneShell {
+    opacity: 0.26;
+  }
+
+  .fallbackScene {
+    opacity: 0.24;
+  }
+}
+
+@media (max-width: 560px) {
+  .sceneShell {
+    opacity: 0.2;
+  }
+
+  .fallbackScene {
+    opacity: 0.18;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sceneShell,
+  .fallbackScene {
+    opacity: 0.22;
+  }
+}

@@ -1,0 +1,128 @@
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding-block: clamp(var(--space-16), 9vw, var(--space-32));
+  overflow: hidden;
+  text-align: center;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+}
+
+.name {
+  display: grid;
+  gap: 0;
+  margin-top: var(--space-8);
+  font-size: clamp(4.2rem, 15vw, 13.8rem);
+  line-height: 0.78;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+
+.name span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: normal;
+}
+
+.nameSolid {
+  color: transparent;
+  background:
+    linear-gradient(
+      110deg,
+      var(--color-accent) 0%,
+      var(--color-text) 36%,
+      var(--color-applied-ai) 68%,
+      var(--color-accent) 100%
+    );
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  text-shadow:
+    0 0 18px color-mix(in srgb, var(--color-accent) 22%, transparent),
+    0 0 40px color-mix(in srgb, var(--color-applied-ai) 16%, transparent);
+  animation: heroNameFlow 10s var(--ease-standard) infinite alternate;
+}
+
+.nameOutline {
+  color: transparent;
+  -webkit-text-stroke: clamp(1px, 0.15vw, 2px) var(--color-text);
+  text-stroke: clamp(1px, 0.15vw, 2px) var(--color-text);
+  text-shadow:
+    0 0 18px color-mix(in srgb, var(--color-accent) 18%, transparent),
+    0 0 34px color-mix(in srgb, var(--color-applied-ai) 14%, transparent);
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 46rem;
+  margin-top: var(--space-10);
+  justify-items: center;
+}
+
+.title {
+  color: var(--color-text);
+  font-size: var(--font-size-xl);
+  font-weight: 680;
+  line-height: var(--line-height-heading);
+}
+
+.summary {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+@keyframes heroNameFlow {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@media (max-width: 920px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-block: var(--space-16);
+  }
+
+  .name {
+    font-size: clamp(3.4rem, 22vw, 6rem);
+  }
+
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nameSolid {
+    background-position: 54% 50%;
+    animation: none;
+  }
+}

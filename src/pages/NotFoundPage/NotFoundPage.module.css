@@ -1,0 +1,12 @@
+.notFound {
+  min-height: clamp(31rem, 68vh, 48rem);
+  display: grid;
+  align-items: center;
+}
+
+.pagePanel {
+  display: grid;
+  gap: var(--space-6);
+  padding: clamp(var(--space-6), 4vw, var(--space-12));
+  border-radius: var(--radius-lg);
+}

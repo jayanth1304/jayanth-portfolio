@@ -1,0 +1,47 @@
+.sectionLabel {
+  --section-label-accent: var(--color-accent);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 760;
+  letter-spacing: var(--tracking-label);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.sectionLabel::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid var(--section-label-accent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--section-label-accent) 22%, transparent);
+}
+
+.index {
+  color: var(--section-label-accent);
+}
+
+.default {
+  --section-label-accent: var(--color-accent);
+}
+
+.fullStack {
+  --section-label-accent: var(--color-full-stack);
+}
+
+.appliedAi {
+  --section-label-accent: var(--color-applied-ai);
+}
+
+.interaction {
+  --section-label-accent: var(--color-interaction);
+}
+
+.research {
+  --section-label-accent: var(--color-research);
+}

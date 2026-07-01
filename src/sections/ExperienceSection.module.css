@@ -1,0 +1,24 @@
+.section {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.timeline {
+  position: relative;
+  width: min(100%, 72rem);
+  margin-inline: auto;
+  padding: clamp(var(--space-6), 4vw, var(--space-10));
+  border-radius: var(--radius-xl);
+}
+
+.timelineFill {
+  position: absolute;
+  top: clamp(var(--space-6), 4vw, var(--space-10));
+  bottom: clamp(var(--space-6), 4vw, var(--space-10));
+  left: calc(clamp(var(--space-6), 4vw, var(--space-10)) + 0.59rem);
+  width: 1px;
+  background: var(--color-accent);
+  transform: scaleY(0);
+  transform-origin: top center;
+  pointer-events: none;
+}
